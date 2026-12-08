@@ -9,6 +9,40 @@
              xmlns:vm="clr-namespace:EtwExplorer.ViewModels"
              xmlns:metro="http://metro.mahapps.com/winfx/xaml/controls"
              d:DesignHeight="450" d:DesignWidth="800">
+    <UserControl.Resources>
+        <!-- Colour floppy-disk icon (vector, 16x16 design grid). -->
+        <DrawingImage x:Key="SaveIcon">
+            <DrawingImage.Drawing>
+                <DrawingGroup>
+                    <GeometryDrawing Brush="#2B6CC4" Geometry="M1,1 H12 L15,4 V15 H1 Z">
+                        <GeometryDrawing.Pen>
+                            <Pen Brush="#163F7A" Thickness="0.75" LineJoin="Round" />
+                        </GeometryDrawing.Pen>
+                    </GeometryDrawing>
+                    <GeometryDrawing Brush="#DDE2E8" Geometry="M4,1.4 H11 V6 H4 Z" />
+                    <GeometryDrawing Brush="#2B6CC4" Geometry="M8.5,2.2 H10 V5.2 H8.5 Z" />
+                    <GeometryDrawing Brush="White" Geometry="M3,8.5 H13 V14.6 H3 Z" />
+                    <GeometryDrawing Brush="#E0473C" Geometry="M3,8.5 H13 V9.6 H3 Z" />
+                    <GeometryDrawing Brush="#9AA4B0" Geometry="M4.5,11 H11.5 V11.6 H4.5 Z M4.5,12.8 H11.5 V13.4 H4.5 Z" />
+                </DrawingGroup>
+            </DrawingImage.Drawing>
+        </DrawingImage>
+        <!-- Manifest shortcuts on the toolbar are only shown once a manifest is loaded (not in keywords-only mode). -->
+        <Style x:Key="ManifestToolBarButtonStyle" TargetType="Button" BasedOn="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding Manifest}" Value="{x:Null}">
+                    <Setter Property="Visibility" Value="Collapsed" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="ManifestToolBarSeparatorStyle" TargetType="Separator" BasedOn="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}">
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding Manifest}" Value="{x:Null}">
+                    <Setter Property="Visibility" Value="Collapsed" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </UserControl.Resources>
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
@@ -21,8 +55,7 @@
                 <MenuItem Header="Open Registered ETW Provider Manifest..." InputGestureText="Ctrl+O" Command="{Binding OpenRegisteredCommand}" 
                           Icon="{z:Image /icons/open.ico, Width=16, Height=16}"/>
                 <MenuItem Header="Open XML ETW Manifest..." Command="{Binding OpenXmlCommand}" />
-                <MenuItem Header="Save XML Manifest..." InputGestureText="Ctrl+S" Command="{Binding SaveXmlCommand}" />
-                <MenuItem Header="Close" Command="{Binding CloseCommand}" InputGestureText="Ctrl+F4" />
+                <MenuItem Header="Save XML Manifest..." InputGestureText="Ctrl+S" Command="{Binding SaveXmlCommand}" />                <MenuItem Header="Close" Command="{Binding CloseCommand}" InputGestureText="Ctrl+F4" />
                 <Separator />
                 <MenuItem Header="_Recent Items" ItemsSource="{Binding RecentItems}">
                     
@@ -36,6 +69,21 @@
                 <StackPanel Orientation="Horizontal">
                     <Image Source="/icons/open.ico" Width="24" Height="24" />
                     <TextBlock Margin="4,0,0,0" VerticalAlignment="Center" Text="Open Provider..." />
+                </StackPanel>
+            </Button>
+            <Separator Style="{StaticResource ManifestToolBarSeparatorStyle}" />
+            <Button Command="{Binding CopyXmlCommand}" ToolTip="Copy the provider manifest XML to the clipboard"
+                    Style="{StaticResource ManifestToolBarButtonStyle}">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="&#xE8C8;" FontFamily="Segoe MDL2 Assets" FontSize="18" VerticalAlignment="Center" />
+                    <TextBlock Margin="4,0,0,0" VerticalAlignment="Center" Text="Copy XML" />
+                </StackPanel>
+            </Button>
+            <Button Command="{Binding SaveXmlCommand}" ToolTip="Save the provider manifest XML to a file (Ctrl+S)"
+                    Style="{StaticResource ManifestToolBarButtonStyle}">
+                <StackPanel Orientation="Horizontal">
+                    <Image Source="{StaticResource SaveIcon}" Width="24" Height="24" />
+                    <TextBlock Margin="4,0,0,0" VerticalAlignment="Center" Text="Save XML..." />
                 </StackPanel>
             </Button>
         </ToolBar>

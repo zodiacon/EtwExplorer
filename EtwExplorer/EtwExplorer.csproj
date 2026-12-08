@@ -98,6 +98,8 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="Behaviors\ClipboardHelper.cs" />
+    <Compile Include="Behaviors\SelectableTextColumn.cs" />
     <Compile Include="Constants.cs" />
     <Compile Include="ViewModels\EtwEventViewModel.cs" />
     <Compile Include="ViewModels\EtwProviderSelectionViewModel.cs" />
