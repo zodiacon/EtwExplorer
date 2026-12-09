@@ -5,6 +5,7 @@
         xmlns:metro="http://metro.mahapps.com/winfx/xaml/controls"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:EtwExplorer.Views"
+        xmlns:b="clr-namespace:EtwExplorer.Behaviors"
                    xmlns:z="http://zodiacon.wpf/2016"
         mc:Ignorable="d" ResizeMode="CanResizeWithGrip"
         Title="Select ETW Provider" TitleCaps="False" MinHeight="400" MinWidth="600" SizeToContent="Width" >
@@ -27,8 +28,8 @@
         <DataGrid Grid.Row="2" AutoGenerateColumns="False" IsReadOnly="True" SelectionUnit="FullRow" SelectionMode="Single" SelectedItem="{Binding SelectedProvider, Mode=TwoWay}"
                   ItemsSource="{Binding Providers}" metro:ButtonHelper.PreserveTextCase="True" >
             <DataGrid.Columns>
-                <DataGridTextColumn Header="Name" Binding="{Binding Name}" FontWeight="Bold" />
-                <DataGridTextColumn Header="GUID" Binding="{Binding Guid}" />
+                <b:SelectableTextColumn Header="Name" Binding="{Binding Name}" FontWeight="Bold" />
+                <b:SelectableTextColumn Header="GUID" Binding="{Binding Guid}" />
             </DataGrid.Columns>
         </DataGrid>
         <Border BorderThickness="0,2,0,0" Grid.Row="4" BorderBrush="{DynamicResource AccentColorBrush2}" Padding="8">

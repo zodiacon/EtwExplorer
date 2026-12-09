@@ -1,4 +1,5 @@
-﻿using EtwExplorer.Views;
+﻿using EtwExplorer.Behaviors;
+using EtwExplorer.Views;
 using EtwManifestParsing;
 using Microsoft.Diagnostics.Tracing.Parsers;
 using Microsoft.Diagnostics.Tracing.Session;
@@ -189,6 +190,11 @@ namespace EtwExplorer.ViewModels {
 			if (filename == null)
 				return;
 			DoSave(filename);
+		}, () => Manifest != null).ObservesProperty(() => Manifest);
+
+		public DelegateCommand CopyXmlCommand => new DelegateCommand(() => {
+			if (!ClipboardHelper.TrySetText(Manifest.Xml, out var error))
+				UI.MessageBoxService.ShowMessage($"Unable to copy to the clipboard.\n{error}", Constants.AppTitle, MessageBoxButton.OK, MessageBoxImage.Warning);
 		}, () => Manifest != null).ObservesProperty(() => Manifest);
 
 		private void DoSave(string filename) {
