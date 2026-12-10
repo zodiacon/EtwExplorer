@@ -98,6 +98,7 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="AppTheme.cs" />
     <Compile Include="Constants.cs" />
     <Compile Include="ViewModels\EtwEventViewModel.cs" />
     <Compile Include="ViewModels\EtwProviderSelectionViewModel.cs" />

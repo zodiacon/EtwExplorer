@@ -7,6 +7,7 @@
              mc:Ignorable="d" 
              xmlns:z="http://zodiacon.wpf/2016"
              xmlns:vm="clr-namespace:EtwExplorer.ViewModels"
+             xmlns:app="clr-namespace:EtwExplorer"
              xmlns:metro="http://metro.mahapps.com/winfx/xaml/controls"
              d:DesignHeight="450" d:DesignWidth="800">
     <Grid>
@@ -30,6 +31,10 @@
                 <Separator />
                 <MenuItem Header="E_xit" Command="{Binding ExitCommand}" />
             </MenuItem>
+            <MenuItem Header="_Theme">
+                <MenuItem Header="_Light" Command="{x:Static app:AppTheme.SetLightCommand}" IsChecked="{Binding Path=(app:AppTheme.IsLight), Mode=OneWay}" />
+                <MenuItem Header="_Dark" Command="{x:Static app:AppTheme.SetDarkCommand}" IsChecked="{Binding Path=(app:AppTheme.IsDark), Mode=OneWay}" />
+            </MenuItem>
         </Menu>
         <ToolBar Grid.Row="1" >
             <Button Command="{Binding OpenRegisteredCommand}">
@@ -44,6 +49,31 @@
                 <Style TargetType="{x:Type TabItem}" >
                     <!--<Setter Property="FontSize" Value="15" />-->
                     <Setter Property="Background" Value="{DynamicResource AccentColorBrush4}" />
+                    <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+                    <Setter Property="BorderBrush" Value="{DynamicResource GrayBrush7}" />
+                    <!-- Theme-aware template: the default system TabItem template hardcodes a white
+                         selected background and black text, which is unreadable in the dark theme. -->
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="{x:Type TabItem}">
+                                <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                                        BorderThickness="1,1,1,0" Padding="6,2" Margin="0,2,-1,0">
+                                    <ContentPresenter ContentSource="Header" VerticalAlignment="Center" HorizontalAlignment="Center" />
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="Bd" Property="Background" Value="{DynamicResource AccentColorBrush3}" />
+                                    </Trigger>
+                                    <Trigger Property="IsSelected" Value="True">
+                                        <Setter TargetName="Bd" Property="Background" Value="{DynamicResource WhiteBrush}" />
+                                        <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource AccentColorBrush}" />
+                                        <Setter TargetName="Bd" Property="Margin" Value="0,0,-1,0" />
+                                        <Setter Property="Panel.ZIndex" Value="1" />
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
                     <Style.Triggers>
                         <Trigger Property="IsSelected" Value="True">
                             <Setter Property="FontWeight" Value="Bold" />
