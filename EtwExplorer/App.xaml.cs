@@ -16,6 +16,8 @@ namespace EtwExplorer {
 		protected override void OnStartup(StartupEventArgs e) {
 			base.OnStartup(e);
 
+			AppTheme.ApplySaved();
+
 			var ui = new UIServicesDefaults();
 			var vm = new MainViewModel(ui);
 			var win = new MainWindow { DataContext = vm };
